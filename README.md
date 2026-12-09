@@ -18,6 +18,13 @@ LocalForge operates under a strict **local-first** philosophy:
 - The AI integration works exclusively with your local LM Studio instance.
 - No telemetry, no tracking, and no external data transmission (except when explicitly fetching YouTube media).
 
+## Installation (Windows)
+
+1. Download the latest `LocalForge_*_x64-setup.exe` installer from the [Releases](https://github.com/fattihdemir/LocalForge/releases) page and run it.
+2. **Optional Requirements** (only needed for specific features):
+   - **[LM Studio](https://lmstudio.ai/):** Required for local AI chat features (running on `localhost:1234`).
+   - **[FFmpeg](https://ffmpeg.org/):** Required for video trimming and compression tools.
+
 ## Development Setup
 
 ### Prerequisites
