@@ -442,13 +442,15 @@ pub struct YouTubeVideo {
     pub id: String,
     pub title: String,
     pub thumb: String,
+    pub is_playlist: bool,
+    pub channel: Option<String>,
 }
 
 #[tauri::command]
 async fn search_youtube(query: String) -> Result<Vec<YouTubeVideo>, String> {
     let url = format!("https://www.youtube.com/results?search_query={}", urlencoding::encode(&query));
     let client = reqwest::Client::builder()
-        .user_agent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36")
+        .user_agent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
         .build()
         .map_err(|e| e.to_string())?;
 
@@ -465,7 +467,7 @@ async fn search_youtube(query: String) -> Result<Vec<YouTubeVideo>, String> {
     let json_str = &remaining[..end_idx];
     let data: serde_json::Value = serde_json::from_str(json_str).map_err(|e| e.to_string())?;
 
-    let mut videos = Vec::new();
+    let mut items_list = Vec::new();
 
     // Navigate JSON
     if let Some(contents) = data["contents"]["twoColumnSearchResultsRenderer"]["primaryContents"]["sectionListRenderer"]["contents"].as_array() {
@@ -475,21 +477,46 @@ async fn search_youtube(query: String) -> Result<Vec<YouTubeVideo>, String> {
                     if let Some(renderer) = item.get("videoRenderer") {
                         if let (Some(id), Some(title)) = (renderer["videoId"].as_str(), renderer["title"]["runs"][0]["text"].as_str()) {
                             let thumb = renderer["thumbnail"]["thumbnails"][0]["url"].as_str().unwrap_or("").to_string();
-                            videos.push(YouTubeVideo {
+                            let channel = renderer["ownerText"]["runs"][0]["text"]
+                                .as_str()
+                                .or_else(|| renderer["shortBylineText"]["runs"][0]["text"].as_str())
+                                .map(|s| s.to_string());
+
+                            items_list.push(YouTubeVideo {
                                 id: id.to_string(),
                                 title: title.to_string(),
                                 thumb,
+                                is_playlist: false,
+                                channel,
                             });
-                            if videos.len() >= 12 { break; }
+                            if items_list.len() >= 20 { break; }
+                        }
+                    } else if let Some(renderer) = item.get("playlistRenderer") {
+                        let id = renderer["playlistId"].as_str();
+                        let title = renderer["title"]["simpleText"].as_str()
+                            .or_else(|| renderer["title"]["runs"][0]["text"].as_str());
+                        
+                        if let (Some(id), Some(title)) = (id, title) {
+                            let thumb = renderer["thumbnails"][0]["thumbnails"][0]["url"].as_str().unwrap_or("").to_string();
+                            let channel = renderer["shortBylineText"]["runs"][0]["text"].as_str().map(|s| s.to_string());
+
+                            items_list.push(YouTubeVideo {
+                                id: id.to_string(),
+                                title: format!("📁 Oynatma Listesi: {}", title),
+                                thumb,
+                                is_playlist: true,
+                                channel,
+                            });
+                            if items_list.len() >= 20 { break; }
                         }
                     }
                 }
             }
-            if videos.len() >= 12 { break; }
+            if items_list.len() >= 20 { break; }
         }
     }
 
-    Ok(videos)
+    Ok(items_list)
 }
 
 // ─── AI Commands ─────────────────────────────────────────────────────────────

@@ -1,34 +1,54 @@
+import { useState } from 'react';
+import logoSvg from '../assets/logo.svg';
 import { useAppStore } from '../store';
 import {
-  Files, BookOpen, BarChart2, Settings2, ChevronRight, ChevronLeft,
-  Sun, Moon, Globe
+  Files, BookOpen, BarChart2, Sun, Moon, QrCode, Languages, Pin,
+  NotebookText, Lock, Table2, Camera, FileSymlink
 } from 'lucide-react';
 
 const NAV_ITEMS = [
-  { id: 'fileTools', icon: Files,    labelKey: 'fileTools' },
-  { id: 'studyHub',  icon: BookOpen,  labelKey: 'studyHub'  },
-  { id: 'analyzer',  icon: BarChart2, labelKey: 'analyzer'  },
+  { id: 'fileTools',        icon: Files,        labelKey: 'fileTools'        },
+  { id: 'studyHub',         icon: BookOpen,     labelKey: 'studyHub'         },
+  { id: 'analyzer',         icon: BarChart2,    labelKey: 'analyzer'         },
+  { id: 'qrGenerator',      icon: QrCode,       labelKey: 'qrGenerator'      },
+  { id: 'translator',       icon: Languages,    labelKey: 'translator'       },
+  { id: 'markdownEditor',   icon: NotebookText, labelKey: 'markdownEditor'   },
+  { id: 'textEncryptor',    icon: Lock,         labelKey: 'textEncryptor'    },
+  { id: 'dataViewer',       icon: Table2,       labelKey: 'dataViewer'       },
+  { id: 'screenshotTool',   icon: Camera,       labelKey: 'screenshotTool'   },
+  { id: 'extensionChanger', icon: FileSymlink,  labelKey: 'extensionChanger' },
 ];
 
 export default function Sidebar() {
   const {
     activeModule, setActiveModule,
-    rightPanelOpen, setRightPanelOpen,
+    defaultModule, setDefaultModule,
     theme, toggleTheme,
     toggleLanguage, language,
     t
   } = useAppStore();
 
+  const [contextMenu, setContextMenu] = useState(null); // { id, x, y }
+
+  const handleContextMenu = (e, id) => {
+    e.preventDefault();
+    setContextMenu({ id, x: e.clientX, y: e.clientY });
+  };
+
+  const handleSetDefault = (id) => {
+    setDefaultModule(id);
+    setContextMenu(null);
+  };
+
   return (
-    <aside className="sidebar">
+    <aside className="sidebar" onClick={() => contextMenu && setContextMenu(null)}>
       {/* Logo */}
-      <div className="sidebar-logo">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-          <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-          <polyline points="13 2 13 9 20 9" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-          <line x1="9" y1="15" x2="15" y2="15" stroke="white" strokeWidth="2" strokeLinecap="round"/>
-          <line x1="12" y1="12" x2="12" y2="18" stroke="white" strokeWidth="2" strokeLinecap="round"/>
-        </svg>
+      <div className="sidebar-logo" style={{ padding: 4, background: 'none', boxShadow: 'none' }}>
+        <img
+          src={logoSvg}
+          alt="LocalForge"
+          style={{ width: 28, height: 28, borderRadius: '6px' }}
+        />
       </div>
 
       {/* Navigation */}
@@ -38,10 +58,19 @@ export default function Sidebar() {
           id={`nav-${id}`}
           className={`sidebar-nav-btn ${activeModule === id ? 'active' : ''}`}
           onClick={() => setActiveModule(id)}
+          onContextMenu={(e) => handleContextMenu(e, id)}
           title={t(labelKey)}
+          style={{ position: 'relative' }}
         >
           <Icon size={18} />
-          <span className="tooltip">{t(labelKey)}</span>
+          {defaultModule === id && (
+            <span style={{
+              position: 'absolute', top: 2, right: 2,
+              width: 5, height: 5, borderRadius: '50%',
+              background: 'var(--accent-1)',
+            }} title="Varsayılan sekme" />
+          )}
+          <span className="tooltip">{t(labelKey)}{defaultModule === id ? ' (Varsayılan)' : ''}</span>
         </button>
       ))}
 
@@ -49,14 +78,12 @@ export default function Sidebar() {
 
       {/* Bottom actions */}
       <div className="sidebar-bottom">
-
         {/* Language toggle */}
         <button
           id="toggle-language"
           className="sidebar-nav-btn"
           onClick={toggleLanguage}
           title={language === 'en' ? 'Switch to Turkish' : 'Switch to English'}
-          style={{ fontSize: 10, fontWeight: 700, color: 'var(--text-secondary)' }}
         >
           <span style={{ fontSize: 11, fontWeight: 700 }}>{language.toUpperCase()}</span>
           <span className="tooltip">{language === 'en' ? 'Türkçe' : 'English'}</span>
@@ -73,6 +100,40 @@ export default function Sidebar() {
           <span className="tooltip">{theme === 'dark' ? t('light') : t('dark')}</span>
         </button>
       </div>
+
+      {/* Context menu for setting default tab */}
+      {contextMenu && (
+        <div
+          style={{
+            position: 'fixed',
+            top: contextMenu.y,
+            left: contextMenu.x,
+            background: 'var(--bg-elevated)',
+            border: '1px solid var(--border)',
+            borderRadius: 'var(--radius-sm)',
+            boxShadow: '0 4px 16px rgba(0,0,0,0.3)',
+            zIndex: 9999,
+            padding: '4px 0',
+            minWidth: 180,
+          }}
+        >
+          <button
+            onClick={() => handleSetDefault(contextMenu.id)}
+            style={{
+              display: 'flex', alignItems: 'center', gap: 8,
+              width: '100%', padding: '8px 14px',
+              background: 'none', border: 'none',
+              color: 'var(--text-primary)', cursor: 'pointer',
+              fontSize: 12, textAlign: 'left',
+            }}
+          >
+            <Pin size={13} />
+            {defaultModule === contextMenu.id
+              ? 'Zaten varsayılan sekme'
+              : 'Varsayılan sekme yap'}
+          </button>
+        </div>
+      )}
     </aside>
   );
 }

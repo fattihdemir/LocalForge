@@ -5,6 +5,13 @@ import Sidebar from './components/Sidebar';
 import FileTools from './components/FileTools/FileTools';
 import StudyHub from './components/StudyHub/StudyHub';
 import Analyzer from './components/Analyzer/Analyzer';
+import QrGenerator from './components/QrTools/QrGenerator';
+import Translator from './components/Translator/Translator';
+import MarkdownEditor from './components/MarkdownEditor/MarkdownEditor';
+import TextEncryptor from './components/TextEncryptor/TextEncryptor';
+import DataViewer from './components/DataViewer/DataViewer';
+import ScreenshotTool from './components/ScreenshotTool/ScreenshotTool';
+import ExtensionChanger from './components/ExtensionChanger/ExtensionChanger';
 import RightPanel from './components/RightPanel/RightPanel';
 import Toast from './components/ui/Toast';
 
@@ -41,7 +48,6 @@ export default function App() {
           if (yes) {
             useAppStore.getState().addToast('Güncelleme indiriliyor, lütfen bekleyin...', 'info');
             await update.downloadAndInstall();
-            // In Tauri v2, app usually auto-restarts after install.
           }
         }
       } catch (err) {
@@ -72,9 +78,16 @@ export default function App() {
           </button>
         )}
 
-        {activeModule === 'fileTools' && <FileTools />}
-        {activeModule === 'studyHub' && <StudyHub />}
-        {activeModule === 'analyzer' && <Analyzer />}
+        {activeModule === 'fileTools'   && <FileTools />}
+        {activeModule === 'studyHub'    && <StudyHub />}
+        {activeModule === 'analyzer'    && <Analyzer />}
+        {activeModule === 'qrGenerator' && <QrGenerator />}
+        {activeModule === 'translator'       && <Translator />}
+        {activeModule === 'markdownEditor'   && <MarkdownEditor />}
+        {activeModule === 'textEncryptor'    && <TextEncryptor />}
+        {activeModule === 'dataViewer'       && <DataViewer />}
+        {activeModule === 'screenshotTool'   && <ScreenshotTool />}
+        {activeModule === 'extensionChanger' && <ExtensionChanger />}
       </div>
       <RightPanel />
       <Toast />

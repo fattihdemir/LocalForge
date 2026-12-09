@@ -1,22 +1,33 @@
 import { useState } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { save } from '@tauri-apps/plugin-dialog';
-import { Video, X, Scissors, Loader2, Minimize2 } from 'lucide-react';
+import { Video, X, Scissors, Loader2, Minimize2, Bot, Info } from 'lucide-react';
 import DropZone from '../ui/DropZone';
-import { useAppStore } from '../../store';
+import { useAppStore, useAIStore } from '../../store';
 
 const ACTIONS = [
   { id: 'trim',     icon: Scissors,  labelKey: 'trimVideo'     },
   { id: 'compress', icon: Minimize2, labelKey: 'compressVideo' },
 ];
 
+function formatBytes(bytes) {
+  if (!bytes) return '';
+  const k = 1024;
+  const sizes = ['B', 'KB', 'MB', 'GB'];
+  const i = Math.floor(Math.log(bytes) / Math.log(k));
+  return `${parseFloat((bytes / Math.pow(k, i)).toFixed(1))} ${sizes[i]}`;
+}
+
 export default function VideoTools() {
-  const { t, addToast, ffmpegPath, setFfmpegPath } = useAppStore();
+  const { t, addToast, setRightPanelOpen, setRightPanelTab } = useAppStore();
+  const { status: aiStatus, addMessage, setLoading: setAILoading, selectedModel } = useAIStore();
+  const { ffmpegPath, setFfmpegPath } = useAppStore();
   const [file, setFile] = useState(null);
   const [action, setAction] = useState('trim');
   const [trimOpts, setTrimOpts] = useState({ start: 0, end: 60 });
   const [crf, setCrf] = useState(28);
   const [loading, setLoading] = useState(false);
+  const [aiLoading, setLocalAiLoading] = useState(false);
 
   const handleFiles = (f) => setFile(f[0]);
 
@@ -64,6 +75,44 @@ export default function VideoTools() {
     }
   };
 
+  const handleAiInfo = async () => {
+    if (!file) { addToast(t('noFilesSelected'), 'error'); return; }
+    if (aiStatus !== 'online') {
+      addToast('LM Studio is not connected. Start the server at localhost:1234', 'error');
+      return;
+    }
+
+    setLocalAiLoading(true);
+    setRightPanelOpen(true);
+    setRightPanelTab('ai');
+
+    const sizeStr = formatBytes(file.size);
+    const ext = file.name.split('.').pop().toLowerCase();
+    const prompt = `I have a video file with the following details:\n- File name: "${file.name}"\n- Format: .${ext}\n- File size: ${sizeStr}\n\nBased on these details, can you:\n1. Suggest the best compression settings for this format\n2. Explain what this video format is typically used for\n3. Give tips on how to reduce file size while keeping quality\n4. Suggest any useful FFmpeg commands for processing this type of file`;
+
+    addMessage({ role: 'user', content: prompt });
+    setAILoading(true);
+
+    try {
+      const reply = await invoke('send_ai_message', {
+        messages: [
+          {
+            role: 'system',
+            content: 'You are a video processing expert. Give practical, concise advice about video formats, compression, and FFmpeg usage.',
+          },
+          { role: 'user', content: prompt },
+        ],
+        model: selectedModel || 'local-model',
+      });
+      addMessage({ role: 'assistant', content: reply });
+    } catch (err) {
+      addMessage({ role: 'assistant', content: `⚠️ Error: ${err}` });
+    } finally {
+      setAILoading(false);
+      setLocalAiLoading(false);
+    }
+  };
+
   return (
     <div style={{ maxWidth: 640 }}>
       {/* Action Selector */}
@@ -88,6 +137,28 @@ export default function VideoTools() {
             {t(labelKey)}
           </button>
         ))}
+        {/* AI Info button */}
+        <button
+          id="vid-action-ai"
+          onClick={handleAiInfo}
+          disabled={!file || aiLoading}
+          style={{
+            flex: 1, padding: '12px 10px',
+            borderRadius: 'var(--radius-md)',
+            border: `1px solid ${!file ? 'var(--border)' : 'rgba(34,197,94,0.4)'}`,
+            background: !file ? 'var(--bg-elevated)' : 'rgba(34,197,94,0.08)',
+            color: !file ? 'var(--text-muted)' : '#22c55e',
+            cursor: file ? 'pointer' : 'not-allowed',
+            display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
+            fontSize: 13, fontWeight: 500,
+            transition: 'var(--transition)',
+            opacity: !file ? 0.5 : 1,
+          }}
+          title="Get AI advice about this video file"
+        >
+          {aiLoading ? <Loader2 size={16} className="spin" /> : <Bot size={16} />}
+          {t('videoAiInfo')}
+        </button>
       </div>
 
       <DropZone
@@ -102,9 +173,25 @@ export default function VideoTools() {
           <div className="file-item">
             <Video size={16} style={{ color: '#a78bfa', flexShrink: 0 }} />
             <span className="file-item-name">{file.name}</span>
+            {file.size && (
+              <span className="file-item-size">{formatBytes(file.size)}</span>
+            )}
             <button className="btn btn-ghost btn-icon-sm" onClick={() => setFile(null)}>
               <X size={13} />
             </button>
+          </div>
+
+          {/* AI Info hint */}
+          <div style={{
+            marginTop: 8, padding: '8px 12px',
+            background: 'rgba(34,197,94,0.06)',
+            border: '1px solid rgba(34,197,94,0.2)',
+            borderRadius: 'var(--radius-sm)',
+            fontSize: 11, color: '#22c55e',
+            display: 'flex', alignItems: 'center', gap: 6,
+          }}>
+            <Bot size={11} />
+            Click <strong>AI Info</strong> to get AI-powered advice about compression &amp; this video format
           </div>
 
           {/* Options */}
@@ -167,10 +254,10 @@ export default function VideoTools() {
               ℹ️ Video processing requires <span style={{ color: 'var(--accent-3)', fontWeight: 600 }}>FFmpeg</span>. If it's not in your system PATH, please locate <b>ffmpeg.exe</b> on your computer.
             </p>
             <div className="flex gap-2">
-              <input 
-                className="input text-sm" 
-                readOnly 
-                value={ffmpegPath || 'Using system PATH (default)'} 
+              <input
+                className="input text-sm"
+                readOnly
+                value={ffmpegPath || 'Using system PATH (default)'}
                 style={{ flex: 1, cursor: 'pointer', background: 'var(--bg-base)' }}
                 onClick={async () => {
                   try {

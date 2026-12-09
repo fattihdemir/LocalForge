@@ -1,0 +1,11 @@
+{
+  "version": "v1.0.0",
+  "notes": "İlk sürüm yayında! 🎉",
+  "pub_date": "2026-04-30T11:30:00Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUUVMrQXg0WkZXM1BEbTMwUGV6akZFRFluUzdjbVJBUVluZFdDYncwRkY3aUdxb1hsK3NrOWtEQ3JiM3hybURKbjVma0hpOGFMeUhFQjVUZFYwY1lWYzFsTHJQVFkxcFFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzc3NTQ4ODgxCWZpbGU6TG9jYWxGb3JnZV8xLjAuMF94NjQtc2V0dXAuZXhlCmhQeVJGNDg1aWxaamR3TXdJVXhvaGtzZXcxNEpabkpUbTVkZVFqQXZWTTd3YnltcU9WNzBGNTNTMCtCdEtrNnN1cDNtN0gza2JHcXpXL2RmSFNiaENnPT0K",
+      "url": "https://github.com/fattihdemir/LocalForge/releases/download/v1.0.0/LocalForge_1.0.0_x64-setup.exe"
+    }
+  }
+}

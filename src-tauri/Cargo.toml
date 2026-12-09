@@ -1,6 +1,6 @@
 [package]
 name = "localforge"
-version = "1.0.0"
+version = "1.1.0"
 description = "LocalForge - All-in-one local productivity toolkit"
 authors = ["LocalForge"]
 edition = "2021"
