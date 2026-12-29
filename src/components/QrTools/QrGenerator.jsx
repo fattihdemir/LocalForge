@@ -45,7 +45,7 @@ export default function QrGenerator() {
   const [size, setSize] = useState(300);
   const [errorLevel, setErrorLevel] = useState('M');
   const [fgColor, setFgColor] = useState('#ffffff');
-  const [bgColor, setBgColor] = useState('#1a1a2e');
+  const [bgColor, setBgColor] = useState('#18181b');
   const [generating, setGenerating] = useState(false);
   const [copied, setCopied] = useState(false);
   const [qrDataUrl, setQrDataUrl] = useState('');
@@ -115,10 +115,10 @@ export default function QrGenerator() {
         <div className="page-header-title">
           <div style={{
             width: 28, height: 28, borderRadius: 8,
-            background: 'linear-gradient(135deg, #8b5cf6, #06b6d4)',
+            background: 'var(--accent-soft)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
           }}>
-            <QrCode size={14} color="white" />
+            <QrCode size={14} color="var(--accent-2)" />
           </div>
           {t('qrGenerator')}
         </div>
@@ -150,7 +150,7 @@ export default function QrGenerator() {
                       padding: '7px 14px',
                       borderRadius: 20,
                       border: `1px solid ${mode === id ? 'var(--accent-1)' : 'var(--border)'}`,
-                      background: mode === id ? 'rgba(99,102,241,0.15)' : 'var(--bg-base)',
+                      background: mode === id ? 'var(--accent-soft-2)' : 'var(--bg-base)',
                       color: mode === id ? 'var(--accent-3)' : 'var(--text-secondary)',
                       cursor: 'pointer',
                       display: 'flex', alignItems: 'center', gap: 6,
@@ -221,7 +221,7 @@ export default function QrGenerator() {
                           style={{
                             padding: '5px 12px', borderRadius: 16,
                             border: `1px solid ${fields.encryption === enc ? 'var(--accent-1)' : 'var(--border)'}`,
-                            background: fields.encryption === enc ? 'rgba(99,102,241,0.12)' : 'var(--bg-base)',
+                            background: fields.encryption === enc ? 'var(--accent-soft-2)' : 'var(--bg-base)',
                             color: fields.encryption === enc ? 'var(--accent-3)' : 'var(--text-secondary)',
                             fontSize: 12, cursor: 'pointer',
                           }}
@@ -272,7 +272,7 @@ export default function QrGenerator() {
                         flex: 1, padding: '6px 4px',
                         borderRadius: 8,
                         border: `1px solid ${errorLevel === lvl ? 'var(--accent-1)' : 'var(--border)'}`,
-                        background: errorLevel === lvl ? 'rgba(99,102,241,0.12)' : 'var(--bg-base)',
+                        background: errorLevel === lvl ? 'var(--accent-soft-2)' : 'var(--bg-base)',
                         color: errorLevel === lvl ? 'var(--accent-3)' : 'var(--text-secondary)',
                         fontSize: 12, fontWeight: 600, cursor: 'pointer',
                         transition: 'all 0.15s',
@@ -346,8 +346,8 @@ export default function QrGenerator() {
                 {/* Quick presets */}
                 <div style={{ marginTop: 10, display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                   {[
-                    { fg: '#ffffff', bg: '#1a1a2e', label: 'Dark' },
-                    { fg: '#1a1a2e', bg: '#ffffff', label: 'Light' },
+                    { fg: '#ffffff', bg: '#18181b', label: 'Dark' },
+                    { fg: '#18181b', bg: '#ffffff', label: 'Light' },
                     { fg: '#6366f1', bg: '#0f0f23', label: 'Indigo' },
                     { fg: '#22c55e', bg: '#0a1a0f', label: 'Green' },
                     { fg: '#f59e0b', bg: '#1a1000', label: 'Amber' },

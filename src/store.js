@@ -410,12 +410,16 @@ export const useAppStore = create(
 
       // Toast notifications
       toasts: [],
-      addToast: (message, type = 'info') => {
-        const id = Date.now();
-        set((s) => ({ toasts: [...s.toasts, { id, message, type }] }));
-        setTimeout(() => {
-          set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) }));
-        }, 4000);
+      addToast: (message, type = 'info', options = {}) => {
+        const id = Date.now() + Math.random();
+        const { duration = 4000, actionLabel, onAction } = options;
+        set((s) => ({ toasts: [...s.toasts, { id, message, type, actionLabel, onAction }] }));
+        if (duration > 0) {
+          setTimeout(() => {
+            set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) }));
+          }, duration);
+        }
+        return id;
       },
       removeToast: (id) => set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })),
     }),

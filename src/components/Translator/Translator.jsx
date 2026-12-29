@@ -121,7 +121,7 @@ export default function Translator() {
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 24 }}>
         <div style={{
           padding: 10, borderRadius: 'var(--radius-md)',
-          background: 'rgba(99,102,241,0.15)', color: 'var(--accent-1)'
+          background: 'var(--accent-soft)', color: 'var(--accent-2)'
         }}>
           <Languages size={24} />
         </div>

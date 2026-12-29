@@ -90,7 +90,7 @@ export default function TextEncryptor() {
     <div className="page-container" style={{ padding: 24, maxWidth: 820, margin: '0 auto', width: '100%' }}>
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 28 }}>
-        <div style={{ padding: 10, borderRadius: 'var(--radius-md)', background: 'rgba(139,92,246,0.15)', color: '#a78bfa' }}>
+        <div style={{ padding: 10, borderRadius: 'var(--radius-md)', background: 'var(--accent-soft)', color: 'var(--accent-2)' }}>
           <Shield size={24} />
         </div>
         <div>
@@ -158,8 +158,8 @@ export default function TextEncryptor() {
             disabled={loading}
             style={{
               flex: 1, minWidth: 140, padding: '11px 20px',
-              background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
-              color: '#fff', border: 'none', borderRadius: 'var(--radius-md)',
+              background: 'var(--accent-grad)',
+              color: 'var(--accent-ink)', border: 'none', borderRadius: 'var(--radius-md)',
               fontWeight: 600, fontSize: 14, cursor: 'pointer',
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
               opacity: loading ? 0.7 : 1, transition: 'opacity 0.2s',
@@ -173,8 +173,8 @@ export default function TextEncryptor() {
             disabled={loading}
             style={{
               flex: 1, minWidth: 140, padding: '11px 20px',
-              background: 'linear-gradient(135deg, #10b981, #059669)',
-              color: '#fff', border: 'none', borderRadius: 'var(--radius-md)',
+              background: 'var(--bg-elevated)',
+              color: 'var(--text-primary)', border: '1px solid var(--border-hover)', borderRadius: 'var(--radius-md)',
               fontWeight: 600, fontSize: 14, cursor: 'pointer',
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
               opacity: loading ? 0.7 : 1, transition: 'opacity 0.2s',

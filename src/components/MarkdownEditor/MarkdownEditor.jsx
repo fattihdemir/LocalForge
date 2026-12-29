@@ -112,7 +112,7 @@ export default function MarkdownEditor() {
         pre code { background: none; padding: 0; }
         blockquote { border-left: 4px solid #ddd; margin: 0; padding-left: 16px; color: #666; }
         img { max-width: 100%; }
-        a { color: #6366f1; }
+        a { color: #b8730f; }
       </style>
       </head><body>${html}</body></html>
     `);
@@ -223,7 +223,7 @@ export default function MarkdownEditor() {
         }
         .md-preview p { margin: 0.6em 0; }
         .md-preview code {
-          background: rgba(99,102,241,0.12); color: var(--accent-3);
+          background: var(--accent-soft-2); color: var(--accent-3);
           padding: 2px 6px; border-radius: 4px; font-size: 0.88em;
           font-family: 'JetBrains Mono', monospace;
         }
@@ -236,7 +236,7 @@ export default function MarkdownEditor() {
         .md-preview blockquote {
           border-left: 3px solid var(--accent-1); margin: 0.8em 0;
           padding: 4px 16px; color: var(--text-muted);
-          background: rgba(99,102,241,0.05); border-radius: 0 4px 4px 0;
+          background: var(--accent-soft); border-radius: 0 4px 4px 0;
         }
         .md-preview ul,.md-preview ol { padding-left: 1.5em; margin: 0.6em 0; }
         .md-preview li { margin: 0.2em 0; }

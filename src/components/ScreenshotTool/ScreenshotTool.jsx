@@ -313,7 +313,7 @@ export default function ScreenshotTool() {
       </div>
 
       {/* Canvas area */}
-      <div style={{ flex:1, overflow:'auto', background:'#1a1a2e', display:'flex', alignItems:'center', justifyContent:'center', position:'relative' }}>
+      <div style={{ flex:1, overflow:'auto', background:'var(--bg-base)', display:'flex', alignItems:'center', justifyContent:'center', position:'relative' }}>
         {!image ? (
           <div style={{ textAlign:'center', color:'rgba(255,255,255,0.3)' }}>
             <Camera size={64} style={{ marginBottom:16, opacity:0.4 }} />

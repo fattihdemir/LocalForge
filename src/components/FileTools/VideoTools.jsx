@@ -126,7 +126,7 @@ export default function VideoTools() {
               flex: 1, padding: '12px 10px',
               borderRadius: 'var(--radius-md)',
               border: `1px solid ${action === id ? 'var(--accent-1)' : 'var(--border)'}`,
-              background: action === id ? 'rgba(99,102,241,0.12)' : 'var(--bg-elevated)',
+              background: action === id ? 'var(--accent-soft-2)' : 'var(--bg-elevated)',
               color: action === id ? 'var(--accent-3)' : 'var(--text-secondary)',
               cursor: 'pointer',
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
@@ -171,7 +171,7 @@ export default function VideoTools() {
       {file && (
         <div className="mt-3">
           <div className="file-item">
-            <Video size={16} style={{ color: '#a78bfa', flexShrink: 0 }} />
+            <Video size={16} style={{ color: 'var(--accent-2)', flexShrink: 0 }} />
             <span className="file-item-name">{file.name}</span>
             {file.size && (
               <span className="file-item-size">{formatBytes(file.size)}</span>

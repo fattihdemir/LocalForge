@@ -109,6 +109,31 @@ fn parse_page_range(range_str: &str, max_pages: u32) -> Vec<u32> {
 
 // ─── File System Commands ────────────────────────────────────────────────────
 
+fn file_content_fingerprint(path: &str, size: u64) -> Option<u64> {
+    use std::hash::Hasher;
+    use std::io::{Read, Seek, SeekFrom};
+
+    let mut file = std::fs::File::open(path).ok()?;
+    let mut hasher = std::collections::hash_map::DefaultHasher::new();
+    hasher.write_u64(size);
+
+    const CHUNK_SIZE: usize = 65536; // 64 KB
+    let mut buf = vec![0u8; CHUNK_SIZE];
+
+    let n = file.read(&mut buf).ok()?;
+    hasher.write(&buf[..n]);
+
+    if size > CHUNK_SIZE as u64 {
+        let tail_offset = size.saturating_sub(CHUNK_SIZE as u64);
+        if file.seek(SeekFrom::Start(tail_offset)).is_ok() {
+            let n_tail = file.read(&mut buf).ok()?;
+            hasher.write(&buf[..n_tail]);
+        }
+    }
+
+    Some(hasher.finish())
+}
+
 #[tauri::command]
 async fn scan_directory(path: String) -> Result<DirScanResult, String> {
     let dir_path = PathBuf::from(&path);
@@ -121,9 +146,9 @@ async fn scan_directory(path: String) -> Result<DirScanResult, String> {
     let mut dir_count: u64 = 0;
     let mut all_files: Vec<FileInfo> = Vec::new();
     let mut extension_stats: HashMap<String, u64> = HashMap::new();
-    let mut hash_map: HashMap<String, Vec<String>> = HashMap::new();
+    let mut size_map: HashMap<u64, Vec<String>> = HashMap::new();
 
-    for entry in WalkDir::new(&dir_path).max_depth(5).into_iter().filter_map(|e| e.ok()) {
+    for entry in WalkDir::new(&dir_path).into_iter().filter_map(|e| e.ok()) {
         let metadata = match entry.metadata() {
             Ok(m) => m,
             Err(_) => continue,
@@ -171,15 +196,26 @@ async fn scan_directory(path: String) -> Result<DirScanResult, String> {
         });
 
         if size > 1024 {
-            let key = format!("{}-{}", size, entry.file_name().to_string_lossy());
-            hash_map.entry(key).or_default().push(file_path);
+            size_map.entry(size).or_default().push(file_path);
         }
     }
 
     all_files.sort_by(|a, b| b.size.cmp(&a.size));
     let largest_files = all_files.into_iter().take(20).collect();
 
-    let duplicates: Vec<Vec<String>> = hash_map
+    let mut content_map: HashMap<(u64, u64), Vec<String>> = HashMap::new();
+    for (size, paths) in size_map {
+        if paths.len() < 2 {
+            continue;
+        }
+        for p in paths {
+            if let Some(fp) = file_content_fingerprint(&p, size) {
+                content_map.entry((size, fp)).or_default().push(p);
+            }
+        }
+    }
+
+    let duplicates: Vec<Vec<String>> = content_map
         .into_values()
         .filter(|v| v.len() > 1)
         .collect();

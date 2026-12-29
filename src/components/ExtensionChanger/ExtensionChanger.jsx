@@ -82,7 +82,7 @@ export default function ExtensionChanger() {
     <div className="page-container" style={{ padding: 24, maxWidth: 900, margin: '0 auto', width: '100%' }}>
       {/* Header */}
       <div style={{ display:'flex', alignItems:'center', gap:12, marginBottom:24 }}>
-        <div style={{ padding:10, borderRadius:'var(--radius-md)', background:'rgba(245,158,11,0.15)', color:'#f59e0b' }}>
+        <div style={{ padding:10, borderRadius:'var(--radius-md)', background:'var(--accent-soft)', color:'var(--accent-2)' }}>
           <FileSymlink size={24} />
         </div>
         <div>
@@ -137,8 +137,8 @@ export default function ExtensionChanger() {
             style={{
               padding:'8px 18px', display:'flex', alignItems:'center', gap:6,
               background: running || pendingCount === 0 || !newExt.trim()
-                ? 'var(--bg-card)' : 'linear-gradient(135deg, #f59e0b, #d97706)',
-              color: running || pendingCount === 0 || !newExt.trim() ? 'var(--text-muted)' : '#fff',
+                ? 'var(--bg-card)' : 'var(--accent-grad)',
+              color: running || pendingCount === 0 || !newExt.trim() ? 'var(--text-muted)' : 'var(--accent-ink)',
               border:'none', borderRadius:'var(--radius-md)', fontWeight:600,
               fontSize:14, cursor: running ? 'wait' : 'pointer', transition:'all 0.2s',
             }}>

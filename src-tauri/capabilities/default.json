@@ -23,6 +23,7 @@
     "shell:allow-spawn",
     "http:default",
     "http:allow-fetch",
-    "notification:default"
+    "notification:default",
+    "updater:default"
   ]
 }

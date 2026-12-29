@@ -268,8 +268,8 @@ export default function AIChat() {
       {pdfContext && (
         <div style={{
           padding: '6px 12px',
-          background: 'rgba(99,102,241,0.1)',
-          borderBottom: '1px solid rgba(99,102,241,0.25)',
+          background: 'var(--accent-soft)',
+          borderBottom: '1px solid var(--accent-border)',
           display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0,
         }}>
           <FileText size={12} style={{ color: 'var(--accent-3)', flexShrink: 0 }} />
@@ -306,7 +306,7 @@ export default function AIChat() {
         </button>
         {pdfContext && (
           <button id="ai-summarize-pdf-btn" className="btn btn-secondary btn-sm" onClick={summarizePdf}
-            style={{ borderColor: 'rgba(99,102,241,0.4)', color: 'var(--accent-3)' }}>
+            style={{ borderColor: 'var(--accent-border)', color: 'var(--accent-3)' }}>
             <FileText size={11} /> {t('summarizePdf')}
           </button>
         )}
@@ -359,8 +359,8 @@ export default function AIChat() {
             {pdfContext && (
               <div style={{
                 marginTop: 12, padding: '8px 14px',
-                background: 'rgba(99,102,241,0.08)',
-                border: '1px solid rgba(99,102,241,0.2)',
+                background: 'var(--accent-soft)',
+                border: '1px solid var(--accent-border)',
                 borderRadius: 10, fontSize: 11, color: 'var(--accent-3)',
               }}>
                 📄 PDF loaded: <strong>{pdfContext.fileName}</strong> — ask anything about it!

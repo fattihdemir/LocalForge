@@ -134,7 +134,7 @@ export default function DataViewer() {
             border: `2px dashed ${isDragging ? 'var(--accent-1)' : 'var(--border)'}`,
             borderRadius: 'var(--radius-lg)', padding: '60px 40px',
             textAlign: 'center', transition: 'all 0.2s',
-            background: isDragging ? 'rgba(99,102,241,0.05)' : 'var(--bg-elevated)',
+            background: isDragging ? 'var(--accent-soft)' : 'var(--bg-elevated)',
           }}>
           <Table2 size={48} style={{ color: 'var(--accent-1)', opacity: 0.7, marginBottom: 16 }} />
           <p style={{ fontSize: 16, fontWeight: 600, margin: '0 0 8px', color: 'var(--text-primary)' }}>
@@ -255,7 +255,7 @@ export default function DataViewer() {
                           width:'100%', background:'transparent', border:'none', outline:'none',
                           color:'var(--text-main)', fontSize:12, fontFamily:'inherit', padding:0,
                         }}
-                        onFocus={e => { e.target.style.background = 'rgba(99,102,241,0.08)'; e.target.style.borderRadius = '3px'; }}
+                        onFocus={e => { e.target.style.background = 'var(--accent-soft)'; e.target.style.borderRadius = '3px'; }}
                         onBlur={e => { e.target.style.background = 'transparent'; }}
                       />
                     </td>

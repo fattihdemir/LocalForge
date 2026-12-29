@@ -87,7 +87,7 @@ export default function TimerPanel({ onNoteChange, activeNote }) {
               flex: 1, padding: '6px 4px',
               border: `1px solid ${mode === id ? 'var(--accent-1)' : 'var(--border)'}`,
               borderRadius: 'var(--radius-sm)',
-              background: mode === id ? 'rgba(99,102,241,0.15)' : 'transparent',
+              background: mode === id ? 'var(--accent-soft-2)' : 'transparent',
               color: mode === id ? 'var(--accent-3)' : 'var(--text-muted)',
               cursor: 'pointer', fontSize: 10, fontWeight: 600,
               display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 3,

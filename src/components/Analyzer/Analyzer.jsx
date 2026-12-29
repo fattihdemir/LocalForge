@@ -13,12 +13,12 @@ function formatBytes(bytes) {
 }
 
 const EXT_COLORS = {
-  mp4: '#f59e0b', mkv: '#f59e0b', avi: '#f59e0b', mov: '#f59e0b',
-  pdf: '#ef4444',
-  jpg: '#6366f1', jpeg: '#6366f1', png: '#6366f1', webp: '#6366f1',
-  mp3: '#22c55e', wav: '#22c55e', flac: '#22c55e',
-  zip: '#8b5cf6', rar: '#8b5cf6', '7z': '#8b5cf6',
-  exe: '#94a3b8', msi: '#94a3b8',
+  mp4: '#a3a3ad', mkv: '#a3a3ad', avi: '#a3a3ad', mov: '#a3a3ad',
+  pdf: '#e07068',
+  jpg: '#7aa7c7', jpeg: '#7aa7c7', png: '#7aa7c7', webp: '#7aa7c7',
+  mp3: '#7cba82', wav: '#7cba82', flac: '#7cba82',
+  zip: '#b79a76', rar: '#b79a76', '7z': '#b79a76',
+  exe: '#7a7a83', msi: '#7a7a83',
 };
 
 export default function Analyzer() {
@@ -67,10 +67,10 @@ export default function Analyzer() {
         <div className="page-header-title">
           <div style={{
             width: 28, height: 28, borderRadius: 8,
-            background: 'linear-gradient(135deg, #f59e0b, #ef4444)',
+            background: 'var(--accent-soft)',
             display: 'flex', alignItems: 'center', justifyContent: 'center'
           }}>
-            <BarChart2 size={14} color="white" />
+            <BarChart2 size={14} color="var(--accent-2)" />
           </div>
           {t('analyzer')}
         </div>

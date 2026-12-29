@@ -171,7 +171,7 @@ export default function PdfTools() {
               padding: '12px 6px',
               borderRadius: 'var(--radius-md)',
               border: `1px solid ${action === id ? 'var(--accent-1)' : 'var(--border)'}`,
-              background: action === id ? 'rgba(99,102,241,0.12)' : 'var(--bg-elevated)',
+              background: action === id ? 'var(--accent-soft-2)' : 'var(--bg-elevated)',
               color: action === id ? 'var(--accent-3)' : 'var(--text-secondary)',
               cursor: 'pointer',
               display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6,

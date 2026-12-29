@@ -141,11 +141,11 @@ export default function StudyHub() {
           <div className="page-header-title">
             <div style={{
               width: 28, height: 28, borderRadius: 8,
-              background: 'linear-gradient(135deg, #10b981, #3b82f6)',
+              background: 'var(--accent-soft)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               marginRight: 10
             }}>
-              <BookOpen size={14} color="white" />
+              <BookOpen size={14} color="var(--accent-2)" />
             </div>
             {activeNote ? (
               <input

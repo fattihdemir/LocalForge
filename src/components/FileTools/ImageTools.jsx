@@ -134,7 +134,7 @@ export default function ImageTools() {
                       padding: '5px 12px',
                       borderRadius: 'var(--radius-sm)',
                       border: `1px solid ${options.format === fmt ? 'var(--accent-1)' : 'var(--border)'}`,
-                      background: options.format === fmt ? 'rgba(99,102,241,0.15)' : 'var(--bg-elevated)',
+                      background: options.format === fmt ? 'var(--accent-soft-2)' : 'var(--bg-elevated)',
                       color: options.format === fmt ? 'var(--accent-3)' : 'var(--text-secondary)',
                       cursor: 'pointer', fontSize: 12, fontWeight: 600,
                     }}
