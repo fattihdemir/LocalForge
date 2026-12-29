@@ -2,10 +2,17 @@
 
 LocalForge is a completely offline, local-first productivity toolkit. It is designed to provide powerful utilities for your daily workflows without requiring an internet connection or relying on cloud services. Your data stays on your machine.
 
+## Screenshots
+
+| Dark Mode | Light Mode |
+| :---: | :---: |
+| ![LocalForge Dark Mode](./docs/screenshots/dark.png) | ![LocalForge Light Mode](./docs/screenshots/light.png) |
+
 ## Features
 
 - **File Tools:** Merge/Split PDFs, extract text, resize images, and compress/trim videos locally.
 - **Study Hub:** A markdown-supported, searchable note-taking environment.
+- **Encryption:** AES-256-GCM text encryption with PBKDF2 key derivation — zero data leaves your device.
 - **Timers:** Built-in Pomodoro, Stopwatch, and Countdown.
 - **Analyzer:** Scan directories to identify large files and duplicates.
 - **Local AI:** Integrated with LM Studio for offline AI assistance, note summarization, and context-aware chat.
